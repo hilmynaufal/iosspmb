@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="/">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="SPMB Kabupaten Bandung 2026">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="SPMB 2026">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>SPMB Kabupaten Bandung 2026</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #111827;
+      overflow: hidden;
+    }
+
+    /* ── Desktop block screen ── */
+    #desktop-block {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(160deg, #f0fdf4 0%, #ffffff 50%, #f0fdf4 100%);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      padding: 40px 32px;
+      text-align: center;
+      overflow-y: auto;
+    }
+    #desktop-block .db-logo {
+      width: 180px;
+      height: auto;
+      margin-bottom: 32px;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.10));
+    }
+    #desktop-block .db-divider {
+      width: 48px;
+      height: 4px;
+      background: linear-gradient(90deg, #1B8B4B, #4ADE80);
+      border-radius: 99px;
+      margin: 0 auto 28px;
+    }
+    #desktop-block .db-sorry {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1B8B4B;
+      margin-bottom: 8px;
+      letter-spacing: 0.2px;
+    }
+    #desktop-block h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #1A202C;
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+    #desktop-block .db-info {
+      background: #fff;
+      border: 1px solid #D1FAE5;
+      border-radius: 16px;
+      padding: 24px 28px;
+      max-width: 440px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 16px rgba(27,139,75,0.07);
+    }
+    #desktop-block .db-info p {
+      font-size: 14px;
+      color: #374151;
+      line-height: 1.75;
+      margin: 0;
+    }
+    #desktop-block .db-info p + p {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #F0FDF4;
+    }
+    #desktop-block .db-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1B8B4B;
+    }
+    #desktop-block .db-badge svg {
+      flex-shrink: 0;
+    }
+
+    /* ── Loading screen ── */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      background: url('assets/asssets/splash.jpg') center center / cover no-repeat;
+      z-index: 9999;
+      transition: opacity 0.6s ease;
+    }
+    #loading-screen.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .loading-footer {
+      width: 100%;
+      padding: 0 32px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .loading-label {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 12px;
+      color: rgba(255,255,255,0.9);
+      letter-spacing: 0.3px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4CAF50, #81C784);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+      animation: auto-progress 2.5s ease-out forwards;
+    }
+    @keyframes auto-progress {
+      0%   { width: 0%;  }
+      40%  { width: 55%; }
+      70%  { width: 75%; }
+      100% { width: 85%; }
+    }
+    .loading-caption {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+    }
+  </style>
+
+  <script>
+    // Deteksi desktop browser — pure UA check, paling reliable
+    function isDesktopBrowser() {
+      return !/Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|webOS|Windows Phone/i.test(navigator.userAgent);
+    }
+
+    if (isDesktopBrowser()) {
+      // Tampilkan block screen, jangan muat Flutter
+      document.addEventListener('DOMContentLoaded', function () {
+        var block = document.getElementById('desktop-block');
+        block.style.display = 'flex';
+        var loading = document.getElementById('loading-screen');
+        if (loading) loading.style.display = 'none';
+      });
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Desktop block screen (ditampilkan via JS jika desktop) -->
+  <div id="desktop-block">
+
+    <!-- Logo -->
+    <img
+      class="db-logo"
+      src="https://spmb.bandungkab.go.id/assets/image/logo.png"
+      alt="Logo SPMB Kabupaten Bandung"
+    />
+
+    <!-- Garis aksen -->
+    <div class="db-divider"></div>
+
+    <!-- Permohonan maaf -->
+    <p class="db-sorry">Mohon Maaf atas Ketidaknyamanan Ini</p>
+
+    <!-- Judul -->
+    <h1>Aplikasi Ini Hanya<br>untuk Perangkat Mobile</h1>
+
+    <!-- Kotak informasi -->
+    <div class="db-info">
+      <p>
+        Aplikasi <strong>SPMB Kabupaten Bandung 2026</strong> dirancang khusus
+        untuk digunakan melalui perangkat <strong>smartphone</strong> (Android / iOS),
+        sehingga tidak dapat diakses melalui browser komputer / laptop.
+      </p>
+      <p>
+        Silakan buka kembali halaman ini menggunakan <strong>browser di ponsel Anda</strong>,
+        atau hubungi <strong>Dinas Pendidikan Kabupaten Bandung</strong> jika membutuhkan
+        bantuan lebih lanjut.
+      </p>
+    </div>
+
+    <!-- Badge -->
+    <div class="db-badge">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B8B4B" stroke-width="2.5">
+        <rect x="5" y="2" width="14" height="20" rx="2"/>
+        <circle cx="12" cy="17.5" r="0.5" fill="#1B8B4B"/>
+      </svg>
+      Akses via browser smartphone Anda
+    </div>
+
+  </div>
+
+  <!-- Loading screen (hanya tampil jika bukan desktop) -->
+  <div id="loading-screen">
+    <div class="loading-footer">
+      <div class="loading-label">Memuat aplikasi...</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="loading-caption">Dinas Pendidikan Kabupaten Bandung</div>
+    </div>
+  </div>
+
+  <script>
+    // Jangan muat Flutter jika desktop
+    if (!isDesktopBrowser()) {
+      var s = document.createElement('script');
+      s.src = 'flutter_bootstrap.js';
+      s.async = true;
+      document.body.appendChild(s);
+    }
+
+
+
+    // Loading screen fade out setelah Flutter siap
+    window.addEventListener('flutter-first-frame', function () {
+      var fill = document.getElementById('progress-fill');
+      if (fill) {
+        fill.style.animation = 'none';
+        fill.style.width = '100%';
+      }
+      setTimeout(function () {
+        var screen = document.getElementById('loading-screen');
+        if (screen) {
+          screen.classList.add('fade-out');
+          setTimeout(function () { screen.style.display = 'none'; }, 650);
+        }
+      }, 300);
+    });
+  </script>
+
+</body>
+</html>
